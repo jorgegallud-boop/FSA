@@ -261,6 +261,12 @@ so the folder can stay inside OneDrive; normal flow is edit → commit → push 
   Hackers / Catenon. `publish_pptx.py` drops them by CONTENT (`EXCLUDE`: a table
   with Origin and Use columns; the text "BvD ID") and stops if a rule matches no
   slide. Published 05 now has 19 slides; overrides renumbered (diagrams at 10-12).
+- 2026-12-01: two past exam statements published on the unit 5 Exercises page
+  (download only, blank answer sheets included, metadata cleared):
+  `Examenes/2024 NEMAR.docx` -> `materials/unit5-exam-case-nemar.docx`,
+  `Examenes/2026 ROSA_en.docx` -> `materials/unit5-exam-case-ro.docx`. Solutions
+  stay off the site (Jorge works them in class). Unit 5 Reference material links
+  the blank annual-accounts templates of units 2 and 4.
 - **Diagrams drawn with shapes** (05 published slides 10-12: cash cycle, AMP sub-periods,
   inventory T-accounts) would extract as loose text notes, so the published copy
   gets them as pictures: after `publish_pptx.py` run

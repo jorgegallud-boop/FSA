@@ -1,0 +1,29 @@
+{
+  "_comment": "Past exams page (#/exams). Statements only: solutions are worked in class and never go on the site. Files live in materials/.",
+  "title": "Past exams",
+  "intro": "Exam cases from previous years, covering the whole course. Each file contains the statement and the blank answer sheets handed out in the exam. The solutions are worked in class.",
+  "exams": [
+    {
+      "name": "NEMAR, S.A. (2024)",
+      "file": "materials/past-exam-2024-nemar.docx",
+      "note": "Balance sheet, income statement, corporate income tax for two years, operating cash flows, vertical analysis, average maturation period and profitability."
+    },
+    {
+      "name": "RO, S.A. (2026)",
+      "file": "materials/past-exam-2026-ro.docx",
+      "note": "Balance sheet, income statement, corporate income tax and operating cash flows (some balances are derived from the operating cycle data), and return on equity, plus three theory questions."
+    }
+  ],
+  "templates": {
+    "heading": "Blank annual-accounts templates",
+    "note": "The standard formats with account codes, to practise with. The Excel versions can be filled in.",
+    "links": [
+      { "label": "Balance sheet and income statement", "files": [
+        { "file": "materials/unit2-fs-models.pdf", "label": "PDF" },
+        { "file": "materials/unit2-fs-models.xlsx", "label": "Excel" } ] },
+      { "label": "Statement of changes in equity and cash flow statement", "files": [
+        { "file": "materials/unit4-sce-cfs-models.pdf", "label": "PDF" },
+        { "file": "materials/unit4-sce-cfs-templates.xlsx", "label": "Excel" } ] }
+    ]
+  }
+}

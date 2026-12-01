@@ -713,7 +713,7 @@
   "_comment": "Hand-authored fixes applied ON TOP OF data/deck_data.json in the browser. Keys are the unit id and the 1-based slide number in the extracted deck (data/deck_data.json); with no 'drop' in that unit this is also the number shown on the site. Regenerating deck_data.json from the .pptx files does NOT touch this file. If you insert or delete slides in a .pptx, re-check the numbers here. Supported keys per slide: title (string, \\n allowed on divider slides), caption (string, shown under the first image), diagram (see build), dropTables (bool), dropImages (bool), hideAsides (bool), drop (bool - removes the slide from the rendered deck; applied after every other key so the numbers above never shift).",
 
   "_config": {
-    "_hint": "hidden: unit ids not shown on the site (no index row, no nav). hiddenPages: standalone pages (glossary, accounts) whose footer link is hidden. In both cases the content still builds and is reachable by direct URL for previewing. Empty a list to publish.",
+    "_hint": "hidden: unit ids not shown on the site (no index row, no nav). hiddenPages: standalone pages (glossary, accounts, exams) whose footer link is hidden. In both cases the content still builds and is reachable by direct URL for previewing. Empty a list to publish.",
     "hidden": [],
     "hiddenPages": []
   },
@@ -1122,7 +1122,7 @@
 
   "unit5": {
     "exercises": {
-      "intro": "Work the exercises before class. Download the sheet to fill it in. Blank annual-accounts templates are under Reference material.",
+      "intro": "Work the exercises before class. Download the sheet to fill it in.",
       "sets": [
         {
           "name": "Average maturation period and working capital requirements",
@@ -1221,45 +1221,10 @@
               ]
             }
           ]
-        },
-        {
-          "name": "Exam case · NEMAR, S.A. (2024)",
-          "download": "materials/unit5-exam-case-nemar.docx",
-          "items": [
-            { "blocks": [
-              { "t": "p", "x": "A full past exam covering the whole course: financial statements, corporate income tax, cash flows, the average maturation period and profitability. The file includes the blank answer sheets handed out in the exam (income statement, balance sheet, corporate income tax calculation and cash flow statement). The solution is worked in class." }
-            ] }
-          ]
-        },
-        {
-          "name": "Exam case · RO, S.A. (2026)",
-          "download": "materials/unit5-exam-case-ro.docx",
-          "items": [
-            { "blocks": [
-              { "t": "p", "x": "A full past exam covering the whole course: financial statements, corporate income tax, cash flows, the average maturation period and return on equity, plus three theory questions. The file includes the blank answer sheets handed out in the exam (income statement, balance sheet, corporate income tax calculation and operating cash flows). The solution is worked in class." }
-            ] }
-          ]
         }
       ]
     },
-    "references": [
-      {
-        "label": "Blank annual accounts: balance sheet and income statement",
-        "note": "Standard formats with the corresponding account codes. The Excel version can be filled in.",
-        "links": [
-          { "file": "materials/unit2-fs-models.pdf", "label": "PDF" },
-          { "file": "materials/unit2-fs-models.xlsx", "label": "Excel" }
-        ]
-      },
-      {
-        "label": "Blank annual accounts: statement of changes in equity and cash flow statement",
-        "note": "Statement of recognised income and expense, statement of total changes in equity, and cash flow statement. The Excel version can be filled in.",
-        "links": [
-          { "file": "materials/unit4-sce-cfs-models.pdf", "label": "PDF" },
-          { "file": "materials/unit4-sce-cfs-templates.xlsx", "label": "Excel" }
-        ]
-      }
-    ]
+    "references": []
   }
 }
 </script>
@@ -1414,6 +1379,36 @@
       ]
     }
   ]
+}
+</script>
+<script type="application/json" id="exams-data">{
+  "_comment": "Past exams page (#/exams). Statements only: solutions are worked in class and never go on the site. Files live in materials/.",
+  "title": "Past exams",
+  "intro": "Exam cases from previous years, covering the whole course. Each file contains the statement and the blank answer sheets handed out in the exam. The solutions are worked in class.",
+  "exams": [
+    {
+      "name": "NEMAR, S.A. (2024)",
+      "file": "materials/past-exam-2024-nemar.docx",
+      "note": "Balance sheet, income statement, corporate income tax for two years, operating cash flows, vertical analysis, average maturation period and profitability."
+    },
+    {
+      "name": "RO, S.A. (2026)",
+      "file": "materials/past-exam-2026-ro.docx",
+      "note": "Balance sheet, income statement, corporate income tax and operating cash flows (some balances are derived from the operating cycle data), and return on equity, plus three theory questions."
+    }
+  ],
+  "templates": {
+    "heading": "Blank annual-accounts templates",
+    "note": "The standard formats with account codes, to practise with. The Excel versions can be filled in.",
+    "links": [
+      { "label": "Balance sheet and income statement", "files": [
+        { "file": "materials/unit2-fs-models.pdf", "label": "PDF" },
+        { "file": "materials/unit2-fs-models.xlsx", "label": "Excel" } ] },
+      { "label": "Statement of changes in equity and cash flow statement", "files": [
+        { "file": "materials/unit4-sce-cfs-models.pdf", "label": "PDF" },
+        { "file": "materials/unit4-sce-cfs-templates.xlsx", "label": "Excel" } ] }
+    ]
+  }
 }
 </script>
 <script type="application/json" id="accounts-data">{
@@ -1806,6 +1801,7 @@
   var ABOUT = JSON.parse(document.getElementById('about-data').textContent);
   var MATERIALS = JSON.parse(document.getElementById('materials-data').textContent);
   var GLOSSARY = JSON.parse(document.getElementById('glossary-data').textContent);
+  var EXAMS = JSON.parse(document.getElementById('exams-data').textContent);
   var ACCOUNTS = JSON.parse(document.getElementById('accounts-data').textContent);
   var ORDER = ["unit1","unit2","unit3","annex","unit4","unit5"];
   var HIDDEN = (OVERRIDES._config && OVERRIDES._config.hidden) || [];
@@ -1900,6 +1896,7 @@
         '<div class="index-foot">' +
           '<span class="index-foot-links">' +
             '<a href="#/about">About the course →</a>' +
+            (pageHidden('exams') ? '' : '<a href="#/exams">Past exams →</a>') +
             (pageHidden('glossary') ? '' : '<a href="#/glossary">Glossary →</a>') +
             (pageHidden('accounts') ? '' : '<a href="#/accounts">PGC accounts →</a>') +
           '</span>' +
@@ -2013,6 +2010,36 @@
       }).join("") +
     '</div>';
     matShell(key, "Reference material", html);
+  }
+
+  function renderExams(){
+    var x = EXAMS;
+    var html = x.intro ? '<p class="mat-intro">'+esc(x.intro)+'</p>' : '';
+    (x.exams || []).forEach(function(e){
+      html += '<div class="mat-set"><div class="mat-set-head">' +
+        '<h2>'+esc(e.name)+'</h2>' +
+        '<a class="dl-link" href="'+attr(e.file)+'" download>Download (Word) ↓</a>' +
+      '</div>' +
+      (e.note ? '<div class="exercise"><p>'+esc(e.note)+'</p></div>' : '') +
+      '</div>';
+    });
+    var t = x.templates;
+    if(t && t.links && t.links.length){
+      html += '<div class="mat-set"><div class="mat-set-head"><h2>'+esc(t.heading)+'</h2></div>' +
+        (t.note ? '<p class="mat-intro">'+esc(t.note)+'</p>' : '') +
+        '<div class="mat-refs">' + t.links.map(function(r){
+          return '<div class="ref-item"><span class="ref-label">'+esc(r.label)+'</span>' +
+            '<span class="ref-links">' + (r.files||[]).map(function(l){
+              return '<a class="dl-link" href="'+attr(l.file)+'" download>'+esc(l.label)+' ↓</a>';
+            }).join("") + '</span></div>';
+        }).join("") + '</div></div>';
+    }
+    app.innerHTML = '<div class="mat-wrap">' +
+      '<a class="back-link" href="#/">← Index</a>' +
+      '<h1>'+esc(x.title || "Past exams")+'</h1>' + html +
+    '</div>';
+    document.title = (x.title || "Past exams") + " — Financial Statement Analysis";
+    window.scrollTo(0,0);
   }
 
   function renderGlossary(){
@@ -2276,6 +2303,7 @@
     if(!h){ renderIndex(); return; }
     if(h === 'about'){ renderAbout(); return; }
     if(h === 'glossary'){ renderGlossary(); return; }
+    if(h === 'exams'){ renderExams(); return; }
     if(h === 'accounts'){ renderAccounts(); return; }
     var parts = h.split('/');
     var key = parts[0];

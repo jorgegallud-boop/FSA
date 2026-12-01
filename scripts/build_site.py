@@ -9,6 +9,7 @@ Reads (all next to this script's parent):
   data/about.json            "About the course" page content
   data/materials.json        per-unit "Exercises & materials" pages (files live in materials/)
   data/glossary.json         glossary page (#/glossary)
+  data/exams.json            past exams page (#/exams): statements only, no solutions
   data/accounts.json         PGC chart-of-accounts extract (#/accounts)
 
 Writes:
@@ -42,6 +43,7 @@ about_json = load("data", "about.json")
 materials_json = load("data", "materials.json")
 glossary_json = load("data", "glossary.json")
 accounts_json = load("data", "accounts.json")
+exams_json = load("data", "exams.json")
 
 html = (
     template
@@ -51,6 +53,7 @@ html = (
     .replace("__MATERIALS_JSON__", materials_json)
     .replace("__GLOSSARY_JSON__", glossary_json)
     .replace("__ACCOUNTS_JSON__", accounts_json)
+    .replace("__EXAMS_JSON__", exams_json)
 )
 
 out = os.path.join(ROOT, "index.html")

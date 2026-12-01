@@ -713,6 +713,7 @@
 <script type="application/json" id="about-data">__ABOUT_JSON__</script>
 <script type="application/json" id="materials-data">__MATERIALS_JSON__</script>
 <script type="application/json" id="glossary-data">__GLOSSARY_JSON__</script>
+<script type="application/json" id="exams-data">__EXAMS_JSON__</script>
 <script type="application/json" id="accounts-data">__ACCOUNTS_JSON__</script>
 <script>
 (function(){
@@ -721,6 +722,7 @@
   var ABOUT = JSON.parse(document.getElementById('about-data').textContent);
   var MATERIALS = JSON.parse(document.getElementById('materials-data').textContent);
   var GLOSSARY = JSON.parse(document.getElementById('glossary-data').textContent);
+  var EXAMS = JSON.parse(document.getElementById('exams-data').textContent);
   var ACCOUNTS = JSON.parse(document.getElementById('accounts-data').textContent);
   var ORDER = ["unit1","unit2","unit3","annex","unit4","unit5"];
   var HIDDEN = (OVERRIDES._config && OVERRIDES._config.hidden) || [];
@@ -815,6 +817,7 @@
         '<div class="index-foot">' +
           '<span class="index-foot-links">' +
             '<a href="#/about">About the course →</a>' +
+            (pageHidden('exams') ? '' : '<a href="#/exams">Past exams →</a>') +
             (pageHidden('glossary') ? '' : '<a href="#/glossary">Glossary →</a>') +
             (pageHidden('accounts') ? '' : '<a href="#/accounts">PGC accounts →</a>') +
           '</span>' +
@@ -928,6 +931,36 @@
       }).join("") +
     '</div>';
     matShell(key, "Reference material", html);
+  }
+
+  function renderExams(){
+    var x = EXAMS;
+    var html = x.intro ? '<p class="mat-intro">'+esc(x.intro)+'</p>' : '';
+    (x.exams || []).forEach(function(e){
+      html += '<div class="mat-set"><div class="mat-set-head">' +
+        '<h2>'+esc(e.name)+'</h2>' +
+        '<a class="dl-link" href="'+attr(e.file)+'" download>Download (Word) ↓</a>' +
+      '</div>' +
+      (e.note ? '<div class="exercise"><p>'+esc(e.note)+'</p></div>' : '') +
+      '</div>';
+    });
+    var t = x.templates;
+    if(t && t.links && t.links.length){
+      html += '<div class="mat-set"><div class="mat-set-head"><h2>'+esc(t.heading)+'</h2></div>' +
+        (t.note ? '<p class="mat-intro">'+esc(t.note)+'</p>' : '') +
+        '<div class="mat-refs">' + t.links.map(function(r){
+          return '<div class="ref-item"><span class="ref-label">'+esc(r.label)+'</span>' +
+            '<span class="ref-links">' + (r.files||[]).map(function(l){
+              return '<a class="dl-link" href="'+attr(l.file)+'" download>'+esc(l.label)+' ↓</a>';
+            }).join("") + '</span></div>';
+        }).join("") + '</div></div>';
+    }
+    app.innerHTML = '<div class="mat-wrap">' +
+      '<a class="back-link" href="#/">← Index</a>' +
+      '<h1>'+esc(x.title || "Past exams")+'</h1>' + html +
+    '</div>';
+    document.title = (x.title || "Past exams") + " — Financial Statement Analysis";
+    window.scrollTo(0,0);
   }
 
   function renderGlossary(){
@@ -1191,6 +1224,7 @@
     if(!h){ renderIndex(); return; }
     if(h === 'about'){ renderAbout(); return; }
     if(h === 'glossary'){ renderGlossary(); return; }
+    if(h === 'exams'){ renderExams(); return; }
     if(h === 'accounts'){ renderAccounts(); return; }
     var parts = h.split('/');
     var key = parts[0];

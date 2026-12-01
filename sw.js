@@ -10,7 +10,7 @@
  *
  * Bump CACHE to force old entries out on the next visit.
  */
-var CACHE = 'fsa-2026-12-01a';
+var CACHE = 'fsa-2026-12-01b';
 var SHELL = [
   './',
   './index.html',

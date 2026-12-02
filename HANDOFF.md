@@ -265,8 +265,8 @@ so the folder can stay inside OneDrive; normal flow is edit → commit → push 
   `data/exams.json`, injected by `build_site.py` as `__EXAMS_JSON__`). Statements
   only, with the blank answer sheets, metadata cleared; solutions stay off the
   site (Jorge works them in class): `Examenes/2024 NEMAR.docx` ->
-  `materials/past-exam-2024-nemar.docx`, `Examenes/2026 ROSA_en.docx` ->
-  `materials/past-exam-2026-ro.docx`, one file each (statement + its blank
+  `materials/past-exam-2024-nemar.pdf`, `Examenes/2026 ROSA_en.docx` ->
+  `materials/past-exam-2026-ro.pdf` (PDF exported by Word from a metadata-cleared copy), one file each (statement + its blank
   answer sheets; Jorge preferred them unified). Hide the page with
   `_config.hiddenPages: ["exams"]`.
 - **Diagrams drawn with shapes** (05 published slides 10-12: cash cycle, AMP sub-periods,

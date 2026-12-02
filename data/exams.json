@@ -1,20 +1,20 @@
 {
   "_comment": "Past exams page (#/exams). Statement plus blank answer sheets in one file: solutions are worked in class and never go on the site. Files live in materials/.",
   "title": "Past exams",
-  "intro": "Exam cases from previous years, covering the whole course. Each file contains the statement and the blank answer sheets handed out in the exam. The solutions are worked in class.",
+  "intro": "Exam cases from previous years, covering the whole course. Each PDF contains the statement and the blank answer sheets handed out in the exam. The solutions are worked in class.",
   "exams": [
     {
       "name": "NEMAR, S.A. (2024)",
       "note": "Balance sheet, income statement, corporate income tax for two years, operating cash flows, vertical analysis, average maturation period and profitability.",
       "files": [
-        { "file": "materials/past-exam-2024-nemar.docx", "label": "Download (Word)" }
+        { "file": "materials/past-exam-2024-nemar.pdf", "label": "Download (PDF)" }
       ]
     },
     {
       "name": "RO, S.A. (2026)",
       "note": "Balance sheet, income statement, corporate income tax and operating cash flows (some balances are derived from the operating cycle data), and return on equity, plus three theory questions.",
       "files": [
-        { "file": "materials/past-exam-2026-ro.docx", "label": "Download (Word)" }
+        { "file": "materials/past-exam-2026-ro.pdf", "label": "Download (PDF)" }
       ]
     }
   ]

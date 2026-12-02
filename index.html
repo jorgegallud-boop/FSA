@@ -667,6 +667,7 @@
   .ref-item .ref-label{font-size:15px; font-weight:600; display:block;}
   .ref-item .ref-note{font-size:13.5px; color:var(--ink-soft); display:block; margin:2px 0 6px; max-width:60ch;}
   .ref-item .ref-links{display:flex; gap:8px; flex-wrap:wrap;}
+  .mat-set-head .ref-links{display:flex; gap:8px; flex-wrap:wrap;}
 
   .content-body{
     display:flex; flex-direction:column; gap:22px;
@@ -1382,33 +1383,27 @@
 }
 </script>
 <script type="application/json" id="exams-data">{
-  "_comment": "Past exams page (#/exams). Statements only: solutions are worked in class and never go on the site. Files live in materials/.",
+  "_comment": "Past exams page (#/exams). Statements and blank answer sheets only: solutions are worked in class and never go on the site. Files live in materials/.",
   "title": "Past exams",
-  "intro": "Exam cases from previous years, covering the whole course. Each file contains the statement and the blank answer sheets handed out in the exam. The solutions are worked in class.",
+  "intro": "Exam cases from previous years, covering the whole course. Each exam comes with its own blank answer sheets, as handed out on the day. The solutions are worked in class.",
   "exams": [
     {
       "name": "NEMAR, S.A. (2024)",
-      "file": "materials/past-exam-2024-nemar.docx",
-      "note": "Balance sheet, income statement, corporate income tax for two years, operating cash flows, vertical analysis, average maturation period and profitability."
+      "note": "Balance sheet, income statement, corporate income tax for two years, operating cash flows, vertical analysis, average maturation period and profitability.",
+      "files": [
+        { "file": "materials/past-exam-2024-nemar.docx", "label": "Statement (Word)" },
+        { "file": "materials/past-exam-2024-nemar-answer-sheets.docx", "label": "Answer sheets (Word)" }
+      ]
     },
     {
       "name": "RO, S.A. (2026)",
-      "file": "materials/past-exam-2026-ro.docx",
-      "note": "Balance sheet, income statement, corporate income tax and operating cash flows (some balances are derived from the operating cycle data), and return on equity, plus three theory questions."
+      "note": "Balance sheet, income statement, corporate income tax and operating cash flows (some balances are derived from the operating cycle data), and return on equity, plus three theory questions.",
+      "files": [
+        { "file": "materials/past-exam-2026-ro.docx", "label": "Statement (Word)" },
+        { "file": "materials/past-exam-2026-ro-answer-sheets.docx", "label": "Answer sheets (Word)" }
+      ]
     }
-  ],
-  "templates": {
-    "heading": "Blank annual-accounts templates",
-    "note": "The standard formats with account codes, to practise with. The Excel versions can be filled in.",
-    "links": [
-      { "label": "Balance sheet and income statement", "files": [
-        { "file": "materials/unit2-fs-models.pdf", "label": "PDF" },
-        { "file": "materials/unit2-fs-models.xlsx", "label": "Excel" } ] },
-      { "label": "Statement of changes in equity and cash flow statement", "files": [
-        { "file": "materials/unit4-sce-cfs-models.pdf", "label": "PDF" },
-        { "file": "materials/unit4-sce-cfs-templates.xlsx", "label": "Excel" } ] }
-    ]
-  }
+  ]
 }
 </script>
 <script type="application/json" id="accounts-data">{
@@ -2018,22 +2013,13 @@
     (x.exams || []).forEach(function(e){
       html += '<div class="mat-set"><div class="mat-set-head">' +
         '<h2>'+esc(e.name)+'</h2>' +
-        '<a class="dl-link" href="'+attr(e.file)+'" download>Download (Word) ↓</a>' +
+        '<span class="ref-links">' + (e.files || []).map(function(l){
+          return '<a class="dl-link" href="'+attr(l.file)+'" download>'+esc(l.label)+' ↓</a>';
+        }).join("") + '</span>' +
       '</div>' +
       (e.note ? '<div class="exercise"><p>'+esc(e.note)+'</p></div>' : '') +
       '</div>';
     });
-    var t = x.templates;
-    if(t && t.links && t.links.length){
-      html += '<div class="mat-set"><div class="mat-set-head"><h2>'+esc(t.heading)+'</h2></div>' +
-        (t.note ? '<p class="mat-intro">'+esc(t.note)+'</p>' : '') +
-        '<div class="mat-refs">' + t.links.map(function(r){
-          return '<div class="ref-item"><span class="ref-label">'+esc(r.label)+'</span>' +
-            '<span class="ref-links">' + (r.files||[]).map(function(l){
-              return '<a class="dl-link" href="'+attr(l.file)+'" download>'+esc(l.label)+' ↓</a>';
-            }).join("") + '</span></div>';
-        }).join("") + '</div></div>';
-    }
     app.innerHTML = '<div class="mat-wrap">' +
       '<a class="back-link" href="#/">← Index</a>' +
       '<h1>'+esc(x.title || "Past exams")+'</h1>' + html +

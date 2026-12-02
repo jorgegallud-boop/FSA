@@ -667,6 +667,7 @@
   .ref-item .ref-label{font-size:15px; font-weight:600; display:block;}
   .ref-item .ref-note{font-size:13.5px; color:var(--ink-soft); display:block; margin:2px 0 6px; max-width:60ch;}
   .ref-item .ref-links{display:flex; gap:8px; flex-wrap:wrap;}
+  .mat-set-head .ref-links{display:flex; gap:8px; flex-wrap:wrap;}
 
   .content-body{
     display:flex; flex-direction:column; gap:22px;
@@ -939,22 +940,13 @@
     (x.exams || []).forEach(function(e){
       html += '<div class="mat-set"><div class="mat-set-head">' +
         '<h2>'+esc(e.name)+'</h2>' +
-        '<a class="dl-link" href="'+attr(e.file)+'" download>Download (Word) ↓</a>' +
+        '<span class="ref-links">' + (e.files || []).map(function(l){
+          return '<a class="dl-link" href="'+attr(l.file)+'" download>'+esc(l.label)+' ↓</a>';
+        }).join("") + '</span>' +
       '</div>' +
       (e.note ? '<div class="exercise"><p>'+esc(e.note)+'</p></div>' : '') +
       '</div>';
     });
-    var t = x.templates;
-    if(t && t.links && t.links.length){
-      html += '<div class="mat-set"><div class="mat-set-head"><h2>'+esc(t.heading)+'</h2></div>' +
-        (t.note ? '<p class="mat-intro">'+esc(t.note)+'</p>' : '') +
-        '<div class="mat-refs">' + t.links.map(function(r){
-          return '<div class="ref-item"><span class="ref-label">'+esc(r.label)+'</span>' +
-            '<span class="ref-links">' + (r.files||[]).map(function(l){
-              return '<a class="dl-link" href="'+attr(l.file)+'" download>'+esc(l.label)+' ↓</a>';
-            }).join("") + '</span></div>';
-        }).join("") + '</div></div>';
-    }
     app.innerHTML = '<div class="mat-wrap">' +
       '<a class="back-link" href="#/">← Index</a>' +
       '<h1>'+esc(x.title || "Past exams")+'</h1>' + html +

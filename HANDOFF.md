@@ -266,9 +266,8 @@ so the folder can stay inside OneDrive; normal flow is edit → commit → push 
   only, with the blank answer sheets, metadata cleared; solutions stay off the
   site (Jorge works them in class): `Examenes/2024 NEMAR.docx` ->
   `materials/past-exam-2024-nemar.docx`, `Examenes/2026 ROSA_en.docx` ->
-  `materials/past-exam-2026-ro.docx`. Each exam is split in two downloads:
-  the statement and its own blank answer sheets (`*-answer-sheets.docx`), cut
-  where the answer sheets start; no page left blank. Hide the page with
+  `materials/past-exam-2026-ro.docx`, one file each (statement + its blank
+  answer sheets; Jorge preferred them unified). Hide the page with
   `_config.hiddenPages: ["exams"]`.
 - **Diagrams drawn with shapes** (05 published slides 10-12: cash cycle, AMP sub-periods,
   inventory T-accounts) would extract as loose text notes, so the published copy

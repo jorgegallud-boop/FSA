@@ -267,7 +267,10 @@ so the folder can stay inside OneDrive; normal flow is edit → commit → push 
   site (Jorge works them in class): `Examenes/2024 NEMAR.docx` ->
   `materials/past-exam-2024-nemar.pdf`, `Examenes/2026 ROSA_en.docx` ->
   `materials/past-exam-2026-ro.pdf` (PDF exported by Word from a metadata-cleared copy), one file each (statement + its blank
-  answer sheets; Jorge preferred them unified). Hide the page with
+  answer sheets; Jorge preferred them unified). 2026-12-14: added
+  `Examenes/2026 TRESA_en.docx` -> `materials/past-exam-2026-tre.pdf`, cut
+  BEFORE its solution (the .docx carries the solution after the answer
+  sheets). Hide the page with
   `_config.hiddenPages: ["exams"]`.
 - **Diagrams drawn with shapes** (05 published slides 10-12: cash cycle, AMP sub-periods,
   inventory T-accounts) would extract as loose text notes, so the published copy
